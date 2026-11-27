@@ -1,0 +1,19 @@
+{{ chart_data|json_script:"chart-data" }}
+
+<section class="charts-section" data-charts>
+    <p class="section-title">📊 Insights</p>
+
+    <div class="chart-card">
+        <div class="chart-tabs" role="tablist" aria-label="Charts">
+            <button type="button" class="chart-tab active" role="tab" aria-selected="true" data-chart="fish">🐟 Species</button>
+            <button type="button" class="chart-tab" role="tab" aria-selected="false" data-chart="months">📅 By month</button>
+            <button type="button" class="chart-tab" role="tab" aria-selected="false" data-chart="weight">⚖️ Weight</button>
+            <button type="button" class="chart-tab" role="tab" aria-selected="false" data-chart="countries">🌍 Countries</button>
+        </div>
+
+        <div class="chart-body">
+            <canvas id="mainChart" role="img" aria-label="Fishing statistics chart"></canvas>
+            <p class="chart-empty d-none">Not enough data for this chart yet.</p>
+        </div>
+    </div>
+</section>

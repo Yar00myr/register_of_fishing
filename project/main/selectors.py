@@ -2,7 +2,9 @@ from collections import defaultdict
 from decimal import Decimal
 
 from django.db.models import Count, F, Prefetch, QuerySet, Sum
+from django.db.models.functions import TruncMonth
 
+from .countries import get_country_name
 from .models import Catch, CatchPhoto, FishingTrip
 
 ZERO = Decimal(0)
@@ -68,4 +70,50 @@ def get_trip_catch_summary(trip: FishingTrip) -> dict:
         "rows": rows,
         "total_amount": sum(r["amount"] for r in rows),
         "total_weight": sum((r["total_weight"] for r in rows), ZERO),
+    }
+
+
+def get_chart_data() -> dict:
+    by_fish = list(
+        Catch.objects.values(name=F(_FISH_NAME))
+        .annotate(fish=Count("id"), weight=Sum("weight", default=ZERO))
+        .order_by("-fish", "name")
+    )
+    by_month = list(
+        FishingTrip.objects.annotate(month=TruncMonth("date"))
+        .values("month")
+        .annotate(
+            trips=Count("id", distinct=True),
+            fish=Count("catches"),
+            weight=Sum("catches__weight", default=ZERO),
+        )
+        .order_by("month")
+    )
+    by_country = sorted(
+        get_country_stats(), key=lambda r: (-r["fish"], r["country_code"])
+    )
+
+    cumulative, running = [], ZERO
+    for row in by_month:
+        running += row["weight"]
+        cumulative.append(float(running))
+
+    return {
+        "fish": {
+            "labels": [r["name"] for r in by_fish],
+            "fish": [r["fish"] for r in by_fish],
+            "weight": [float(r["weight"]) for r in by_fish],
+        },
+        "months": {
+            "labels": [r["month"].strftime("%b %Y") for r in by_month],
+            "trips": [r["trips"] for r in by_month],
+            "fish": [r["fish"] for r in by_month],
+            "weight": [float(r["weight"]) for r in by_month],
+            "cumulative": cumulative,
+        },
+        "countries": {
+            "labels": [get_country_name(r["country_code"]) for r in by_country],
+            "trips": [r["trips"] for r in by_country],
+            "fish": [r["fish"] for r in by_country],
+        },
     }
