@@ -86,8 +86,6 @@ class TripDeleteView(LoginRequiredMixin, DeleteView):
 
 
 class TripFormMixin(LoginRequiredMixin):
-    
-
     model = FishingTrip
     form_class = FishingTripForm
     template_name = "main/fishing_form.html"

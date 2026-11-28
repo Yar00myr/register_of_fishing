@@ -51,7 +51,7 @@ def test_choices_keep_file_order(countries_file):
 
 def test_file_is_read_only_once(countries_file):
     countries.get_country_choices()
-    countries_file.unlink()  
+    countries_file.unlink()
 
     assert countries.get_country_name("AT") == "Austria"
     assert countries.load_countries.cache_info().hits >= 1

@@ -1,8 +1,10 @@
+from decimal import Decimal
+
 from django import forms
 from django.forms import inlineformset_factory
 from django.forms.widgets import ClearableFileInput
-from decimal import Decimal
-from ..models import FishingTrip, Catch, CatchPhoto
+
+from ..models import Catch, CatchPhoto, FishingTrip
 
 
 class CatchForm(forms.ModelForm):

@@ -31,7 +31,7 @@ def logout_page(request):
 @login_required
 def homepage_view(request):
     context = {
-        "fish_types": FishType.objects.all(), 
+        "fish_types": FishType.objects.all(),
         "fish_type_form": FishTypeForm(),
         "stats": get_overall_stats(),
         "country_stats": get_country_stats(),

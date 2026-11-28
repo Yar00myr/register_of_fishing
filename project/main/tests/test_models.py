@@ -1,7 +1,9 @@
-import pytest
-from decimal import Decimal
 from datetime import date
-from main.models import FishingTrip, FishType, Catch, CatchPhoto
+from decimal import Decimal
+
+import pytest
+
+from main.models import Catch, CatchPhoto, FishingTrip, FishType
 
 
 class TestFishType:
