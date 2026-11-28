@@ -1,10 +1,15 @@
 {% extends "main/_base.html" %}
 {% load static %}
- 
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/charts.css' %}">
+{% endblock %}
+
 {% block content %}
     {% block stats %}
         {% include "main/stats.html" %}
     {% endblock %}
+    {% include "main/charts.html" %}
 {% endblock %}
  
 {% block footer %}
@@ -45,6 +50,7 @@
 {% endblock %}
 
 {% block page_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/charts.js' %}"></script>
 <script src="{% static 'js/fish_management.js' %}"></script>
 {% endblock %}
-

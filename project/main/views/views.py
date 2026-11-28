@@ -7,7 +7,12 @@ from django.views.decorators.http import require_POST
 
 from ..forms import FishTypeForm
 from ..models import FishType
-from ..selectors import get_country_stats, get_overall_stats, get_top_catches
+from ..selectors import (
+    get_chart_data,
+    get_country_stats,
+    get_overall_stats,
+    get_top_catches,
+)
 
 
 def login_page(request):
@@ -33,6 +38,7 @@ def homepage_view(request):
     context = {
         "fish_types": FishType.objects.all(),
         "fish_type_form": FishTypeForm(),
+        "chart_data": get_chart_data(),
         "stats": get_overall_stats(),
         "country_stats": get_country_stats(),
         "top_catches": get_top_catches(),

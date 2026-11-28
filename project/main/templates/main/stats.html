@@ -4,7 +4,7 @@
  
     <div class="stats-left-col">
  
-        <div class="stat-card">
+        <div class="stat-card stat-card--fish">
             <p class="stat-label">🎣 Total Fish Caught</p>
             <p class="stat-value fish">{{ stats.total_fish }}</p>
  
@@ -32,7 +32,7 @@
         </div>
  
         <!-- Trips card -->
-        <div class="stat-card">
+        <div class="stat-card stat-card--trips">
             <p class="stat-label">🗓 Total Fishing Trips</p>
             <p class="stat-value trips">{{ stats.total_trips }}</p>
  
@@ -60,7 +60,7 @@
         </div>
  
         <!-- Weight card -->
-        <div class="stat-card">
+        <div class="stat-card stat-card--weight">
             <p class="stat-label">⚖️ Total Weight</p>
             <p class="stat-value weight">{{ stats.total_weight|floatformat:2 }} <small class="stat-unit">kg</small></p>
         </div>
