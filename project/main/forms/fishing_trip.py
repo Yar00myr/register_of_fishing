@@ -8,11 +8,12 @@ class FishingTripForm(forms.ModelForm):
     date = forms.DateField(
         input_formats=["%Y-%m-%d"],
         required=True,
-        widget=forms.DateInput(
-            format="%Y-%m-%d",
-            attrs={"type": "date", "max": timezone.localdate().isoformat()},
-        ),
+        widget=forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["date"].widget.attrs["max"] = timezone.localdate().isoformat()
 
     def clean_date(self):
         value = self.cleaned_data["date"]
